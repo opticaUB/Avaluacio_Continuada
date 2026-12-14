@@ -1,0 +1,29 @@
+% Paper mil·limetrat A4: línies cada 1 mm (fines), cada 5 mm (mitjanes) i cada 10 mm (gruixudes).
+% Compilar: pdflatex paper_mil-limetrat.tex
+% Pensat per imprimir en blanc i negre: cada 10 mm en gris (65 %, el més gruixut), cada 5 mm en gris fosc i cada 1 mm en gris clar.
+\documentclass{article}
+\usepackage[a4paper,margin=0mm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\pagestyle{empty}
+
+% Mida de la quadrícula (cm sencers)
+\newcommand{\amplada}{18}   % cm
+\newcommand{\alcada}{26}    % cm
+
+\begin{document}
+\noindent
+\begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm]
+  % origen: cantonada inferior esquerra de la quadrícula, centrada a l'A4 (210 x 297 mm)
+  \begin{scope}[shift={($(current page.south west)+(15mm,18.5mm)$)}]
+    \pgfmathtruncatemacro{\W}{\amplada*10}
+    \pgfmathtruncatemacro{\H}{\alcada*10}
+    % 1 mm
+    \draw[black!35, line width=0.15pt] (0,0) grid[step=1] (\W,\H);
+    % 5 mm
+    \draw[black!65, line width=0.3pt] (0,0) grid[step=5] (\W,\H);
+    % 10 mm
+    \draw[black!65, line width=0.6pt] (0,0) grid[step=10] (\W,\H);
+  \end{scope}
+\end{tikzpicture}
+\end{document}
